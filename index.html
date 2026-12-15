@@ -27,6 +27,18 @@
     a.menu:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
     .menu:not([href]) { border-style:dashed; }
     .menu:not([href]) .icon { background:var(--line); }
+    /* สีเมนู: ชื่อมีคำว่า "เต็ม" = แดง, ไม่มี = เขียว */
+    .menu { background:#2e7d32; border-color:#2e7d32; color:#fff; }
+    .menu small { color:#fff; }
+    .menu .icon, .menu:not([href]) .icon { background:#fff; }
+    .menu.full { background:#cf4440; border-color:#cf4440; color:#fff; }
+    .menu.full small { color:#fff; }
+    a.menu[href]:hover { border-color:var(--text); box-shadow:0 0 0 2px var(--text); }
+    a.menu:focus-visible { outline-color:var(--text); }
+    /* ยังไม่ใส่ลิงก์ = สีฟ้าจาง กดไม่ได้ */
+    .menu:not([href]), .menu.full:not([href]) { background:#d6ecfa; border-color:#b5d9f0; color:#4a6a80; cursor:not-allowed; }
+    .menu:not([href]) small, .menu.full:not([href]) small { color:#4a6a80; }
+    .menu:not([href]) .icon { filter:grayscale(1); }
   </style>
 </head>
 <body>
@@ -42,7 +54,7 @@
       <!-- แก้ไข: ไอคอน ชื่อเมนู คำอธิบาย และใส่ลิงก์ด้วย href="..." -->
       <a class="menu" href="https://drive.google.com/drive/folders/1HXtoewDrNoReINlN3-BcxzBgDdHHIZGq">
         <span class="icon" aria-hidden="true">📷</span>
-        <span><strong>Upload PM Photos 1 (เต็ม) </strong><small>กดเพื่อเปิดโฟลเดอร์และอัปโหลดรูป</small></span>
+        <span><strong>Upload PM Photos 1 (เต็ม)</strong><small>กดเพื่อเปิดโฟลเดอร์และอัปโหลดรูป</small></span>
       </a>
       <a class="menu" href="https://drive.google.com/drive/folders/1UpevMag5uF03aESCBLKTiq-rbpWjKxzI">
         <span class="icon" aria-hidden="true">📷</span>
@@ -52,7 +64,20 @@
         <span class="icon" aria-hidden="true">📷</span>
         <span><strong>Upload PM Photos 3</strong><small>ยังไม่ได้ใส่ลิงก์</small></span>
       </a>
+      <a class="menu">
+        <span class="icon" aria-hidden="true">📷</span>
+        <span><strong>Upload PM Photos 4</strong><small>ยังไม่ได้ใส่ลิงก์</small></span>
+      </a>
+      <a class="menu">
+        <span class="icon" aria-hidden="true">📷</span>
+        <span><strong>Upload PM Photos 5</strong><small>ยังไม่ได้ใส่ลิงก์</small></span>
+      </a>
     </nav>
   </main>
+  <script>
+    document.querySelectorAll('.menu').forEach(function (m) {
+      if (m.querySelector('strong').textContent.includes('เต็ม')) m.classList.add('full');
+    });
+  </script>
 </body>
 </html>

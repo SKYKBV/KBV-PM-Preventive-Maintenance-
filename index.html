@@ -42,7 +42,7 @@
     .runway { height:8px; background:repeating-linear-gradient(90deg,var(--yellow) 0 40px,transparent 40px 60px); }
 
     .label { margin:28px 0 12px; font-size:.85rem; font-weight:500; letter-spacing:.06em; color:#4b6275; text-transform:uppercase; }
-    nav { display:grid; gap:12px; padding-bottom:40px; }
+    nav { display:grid; gap:12px; padding-bottom:20px; }
 
     .menu {
       --bar:#1f5e24;
@@ -84,6 +84,21 @@
     .menu:not([href]) .pill { background:#fff; border-color:#b5d9f0; }
     .menu:not([href]) .arrow { visibility:hidden; }
 
+    /* แถบประกาศ (ขนาดเล็ก ไม่เด่นกว่าเมนู) */
+    .notice { display:flex; align-items:center; gap:10px; margin-bottom:28px; padding:8px 12px; border-radius:6px;
+      background:#fff; color:var(--navy); text-decoration:none; border:1px solid var(--line); border-left:4px solid var(--yellow);
+      transition:border-color .15s ease, background .15s ease; }
+    .notice[hidden] { display:none; }
+    .notice:hover { background:#fffaf0; border-color:var(--yellow); }
+    .notice:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+    .notice .ico { flex:none; width:28px; height:28px; border-radius:4px; display:grid; place-items:center; color:var(--navy); background:var(--yellow); }
+    .notice .ico svg { width:17px; height:17px; }
+    .notice .text { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
+    .notice .tag { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#8a6a00; font-weight:500; }
+    .notice strong { font-weight:500; font-size:.92rem; }
+    .notice small { font-weight:300; font-size:.8rem; color:#5d7184; }
+    .notice .arrow { margin-left:auto; font-size:1.1rem; color:#8a6a00; }
+    .notice:hover .arrow { transform:translateX(3px); }
     footer { border-top:1px solid var(--line); padding:16px 0 32px; text-align:center; color:#5d7184; font-size:.8rem; font-weight:300; }
     @media (prefers-reduced-motion:reduce){ .broom{animation:none; left:76%} .broom svg *,.dust,.twinkle{animation:none} .dust,.twinkle{display:none} .menu,.arrow{transition:none} .num::after,.flash,.lens{animation:none} .flash{opacity:0} }
   </style>
@@ -156,10 +171,38 @@
         <span class="pill"></span><span class="arrow" aria-hidden="true">›</span>
       </a>
     </nav>
+
+    <!-- แถบประกาศ: แก้ข้อความและลิงก์ได้ที่ ANNOUNCEMENT ในส่วน script ด้านล่าง -->
+    <a class="notice" id="notice" hidden>
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 4.5V4.5L7 9H4a1 1 0 0 0-1 1z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M7 15l1.2 4.2a1 1 0 0 0 1 .8h1.1a.8.8 0 0 0 .8-1L10.3 16.5"/></svg>
+      </span>
+      <span class="text"><span class="tag">ประกาศ</span><strong id="noticeTitle"></strong><small id="noticeDesc"></small></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
     <footer>Preventive Maintenance · Photo Record</footer>
   </main>
 
   <script>
+    /* ===== แก้ไขแถบประกาศที่นี่ =====
+       title       : ชื่อประกาศ
+       description : ข้อความรองใต้ชื่อ (เว้นว่างได้)
+       url         : ลิงก์ที่จะเปิดเมื่อกด (ถ้าเว้นว่าง แถบประกาศจะถูกซ่อน)  */
+    var ANNOUNCEMENT = {
+      title: 'แผนการทำ PM',
+      description: 'กดเพื่อเปิดตารางแผนงาน',
+      url: 'https://docs.google.com/spreadsheets/d/1Xj6VQI3OQcdF0kftaMhkphwNWyjaRtWYGmuH01frkE0/edit?gid=1706727956#gid=1706727956'
+    };
+
+    (function () {
+      var n = document.getElementById('notice');
+      if (!ANNOUNCEMENT.url) return;
+      n.href = ANNOUNCEMENT.url;
+      document.getElementById('noticeTitle').textContent = ANNOUNCEMENT.title;
+      document.getElementById('noticeDesc').textContent = ANNOUNCEMENT.description || '';
+      n.hidden = false;
+    })();
+
     document.querySelectorAll('.menu').forEach(function (m, i) {
       var full = m.querySelector('strong').textContent.includes('เต็ม');
       var linked = m.hasAttribute('href');

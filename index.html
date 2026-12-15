@@ -1,1 +1,58 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KBV PM Preventive Maintenance</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#eef2f5; --card:#fff; --text:#0f2233; --muted:#526678; --sign:#10263b; --yellow:#ffcc1f; --line:#cfd9e1; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#09131d; --card:#132331; --text:#eaf1f6; --muted:#9fb2c1; --sign:#17324b; --line:#294257; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Sarabun","Leelawadee UI",Tahoma,sans-serif; line-height:1.6; }
+    header { background:var(--sign); color:#fff; padding:32px 16px 0; }
+    .wrap { max-width:560px; margin:0 auto; }
+    h1 { margin:0; font-size:1.8rem; line-height:1.3; }
+    header p { margin:6px 0 20px; color:#c4d5e3; }
+    /* เส้นกลางแท็กซี่เวย์ */
+    .runway { height:6px; background:repeating-linear-gradient(90deg,var(--yellow) 0 36px,transparent 36px 56px); }
+    header .wrap { padding-bottom:4px; }
+    nav { padding:24px 16px; }
+    .menu { display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; color:var(--text); text-decoration:none; }
+    .icon { flex:none; width:56px; height:56px; border-radius:8px; background:var(--yellow); display:grid; place-items:center; font-size:1.8rem; }
+    .menu strong { display:block; font-size:1.1rem; }
+    .menu small { display:block; color:var(--muted); font-size:.95rem; }
+    a.menu[href]:hover { border-color:var(--yellow); box-shadow:0 0 0 2px var(--yellow); }
+    a.menu:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+    .menu:not([href]) { border-style:dashed; }
+    .menu:not([href]) .icon { background:var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>✈️ KBV PM Preventive Maintenance</h1>
+      <p>งานทำความสะอาดเชิงป้องกันในสนามบิน เลือกไดรฟ์สำหรับอัปโหลดรูป</p>
+    </div>
+    <div class="wrap runway"></div>
+  </header>
+  <main class="wrap">
+    <nav>
+      <!-- แก้ไข: ไอคอน ชื่อเมนู คำอธิบาย และใส่ลิงก์ด้วย href="..." -->
+      <a class="menu" href="https://drive.google.com/drive/folders/1HXtoewDrNoReINlN3-BcxzBgDdHHIZGq">
+        <span class="icon" aria-hidden="true">📷</span>
+        <span><strong>Upload PM Photos 1</strong><small>กดเพื่อเปิดโฟลเดอร์และอัปโหลดรูป</small></span>
+      </a>
+      <a class="menu" href="https://drive.google.com/drive/folders/1UpevMag5uF03aESCBLKTiq-rbpWjKxzI">
+        <span class="icon" aria-hidden="true">📷</span>
+        <span><strong>Upload PM Photos 2</strong><small>กดเพื่อเปิดโฟลเดอร์และอัปโหลดรูป</small></span>
+      </a>
+      <a class="menu">
+        <span class="icon" aria-hidden="true">📷</span>
+        <span><strong>Upload PM Photos 3</strong><small>ยังไม่ได้ใส่ลิงก์</small></span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

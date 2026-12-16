@@ -52,7 +52,18 @@
       box-shadow:0 1px 3px rgba(11,37,64,.25);
       transition:transform .15s ease, box-shadow .15s ease;
     }
-    .menu.full { background:var(--red); --bar:#9c2b28; }
+    /* ไดรฟ์เต็ม = แดงอ่อน ดูหม่นลง */
+    .menu.full { background:#eaa19d; color:#5a1c1a; --bar:#cf4440; box-shadow:none; }
+    .menu.full .num { background:#fff; box-shadow:none; }
+    .menu.full .num::after, .menu.full .flash, .menu.full .lens { animation:none; }
+    .menu.full .pill { background:rgba(255,255,255,.55); border-color:rgba(90,28,26,.35); }
+    /* ไดรฟ์พร้อมใช้งาน = เขียวสด เรืองแสงเบาๆ */
+    .menu.ready { background:linear-gradient(135deg,#1fa84f,#2e8b3a); --bar:#0f7a32;
+      box-shadow:0 0 0 3px rgba(46,170,80,.35), 0 8px 20px rgba(30,150,70,.35); animation:glow 2.4s ease-in-out infinite; }
+    .menu.ready .pill { background:#fff; color:#1b7a3a; border-color:#fff; font-weight:600; }
+    .menu.ready .pill::before { content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#1fa84f; animation:blink 1.2s ease-in-out infinite; }
+    @keyframes glow { 0%,100% {box-shadow:0 0 0 3px rgba(46,170,80,.3), 0 8px 20px rgba(30,150,70,.3)} 50% {box-shadow:0 0 0 7px rgba(46,170,80,.15), 0 10px 26px rgba(30,150,70,.45)} }
+    @keyframes blink { 0%,100% {opacity:1} 50% {opacity:.25} }
     a.menu[href]:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(11,37,64,.3); }
     a.menu:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
 
@@ -100,7 +111,7 @@
     .notice .arrow { margin-left:auto; font-size:1.1rem; color:#8a6a00; }
     .notice:hover .arrow { transform:translateX(3px); }
     footer { border-top:1px solid var(--line); padding:16px 0 32px; text-align:center; color:#5d7184; font-size:.8rem; font-weight:300; }
-    @media (prefers-reduced-motion:reduce){ .broom{animation:none; left:76%} .broom svg *,.dust,.twinkle{animation:none} .dust,.twinkle{display:none} .menu,.arrow{transition:none} .num::after,.flash,.lens{animation:none} .flash{opacity:0} }
+    @media (prefers-reduced-motion:reduce){ .broom{animation:none; left:76%} .broom svg *,.dust,.twinkle{animation:none} .dust,.twinkle{display:none} .menu,.arrow{transition:none} .num::after,.flash,.lens,.menu.ready,.menu.ready .pill::before{animation:none} .flash{opacity:0} }
   </style>
 </head>
 <body>
@@ -207,6 +218,7 @@
       var full = m.querySelector('strong').textContent.includes('เต็ม');
       var linked = m.hasAttribute('href');
       if (full) m.classList.add('full');
+      if (linked && !full) m.classList.add('ready');
       var n = m.querySelector('.num');
       n.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><g class="lens"><circle cx="12" cy="13.5" r="3.6"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></g><circle class="flash" cx="18" cy="10.6" r="1.1" fill="#fff" stroke="none"/></svg>';
       n.style.setProperty('--d', (i * 0.5) + 's');

@@ -22,7 +22,6 @@
     .eyebrow { margin:0 0 8px; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:var(--yellow); font-weight:500; }
     h1 { margin:0; font-size:clamp(1.5rem,5.5vw,2rem); font-weight:600; line-height:1.3; }
     .sub { margin:10px 0 0; font-weight:300; font-size:1rem; color:#d5e1ec; }
-    /* ไม้กวาดกวาดไปตามเส้นแท็กซี่เวย์ */
     .sweep { position:relative; height:64px; overflow:hidden; }
     .broom { position:absolute; bottom:0; left:-100px; width:100px; height:60px; animation:travel 10s linear infinite; }
     .broom svg { position:absolute; left:2px; bottom:0; width:88px; height:60px; overflow:visible; }
@@ -52,12 +51,10 @@
       box-shadow:0 1px 3px rgba(11,37,64,.25);
       transition:transform .15s ease, box-shadow .15s ease;
     }
-    /* ไดรฟ์เต็ม = แดงอ่อน ดูหม่นลง */
     .menu.full { background:#eaa19d; color:#5a1c1a; --bar:#cf4440; box-shadow:none; }
     .menu.full .num { background:#fff; box-shadow:none; }
     .menu.full .num::after, .menu.full .flash, .menu.full .lens { animation:none; }
     .menu.full .pill { background:rgba(255,255,255,.55); border-color:rgba(90,28,26,.35); }
-    /* ไดรฟ์พร้อมใช้งาน = เขียวสด เรืองแสงเบาๆ */
     .menu.ready { background:linear-gradient(135deg,#1fa84f,#2e8b3a); --bar:#0f7a32;
       box-shadow:0 0 0 3px rgba(46,170,80,.35), 0 8px 20px rgba(30,150,70,.35); animation:glow 2.4s ease-in-out infinite; }
     .menu.ready .pill { background:#fff; color:#1b7a3a; border-color:#fff; font-weight:600; }
@@ -67,7 +64,6 @@
     a.menu[href]:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(11,37,64,.3); }
     a.menu:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
 
-    /* ป้ายไอคอนกล้อง แวววาว + แฟลชถ่ายภาพ */
     .num { position:relative; overflow:hidden; flex:none; width:52px; height:52px; border-radius:6px; display:grid; place-items:center;
       background:linear-gradient(145deg,#ffe27a,var(--yellow) 55%,#e8a800); color:var(--navy);
       box-shadow:inset 0 0 0 1px rgba(255,255,255,.55), 0 2px 6px rgba(0,0,0,.25); }
@@ -87,7 +83,6 @@
     .arrow { flex:none; font-size:1.4rem; line-height:1; transition:transform .15s; }
     a.menu[href]:hover .arrow { transform:translateX(4px); }
 
-    /* ยังไม่ใส่ลิงก์ = ฟ้าจาง กดไม่ได้ */
     .menu:not([href]) { background:var(--blue); color:var(--blue-text); --bar:#b5d9f0; box-shadow:none; cursor:not-allowed; }
     .menu:not([href]) .num { background:#fff; box-shadow:none; }
     .menu:not([href]) .num::after, .menu:not([href]) .flash, .menu:not([href]) .lens { animation:none; }
@@ -95,11 +90,12 @@
     .menu:not([href]) .pill { background:#fff; border-color:#b5d9f0; }
     .menu:not([href]) .arrow { visibility:hidden; }
 
-    /* แถบประกาศ (ขนาดเล็ก ไม่เด่นกว่าเมนู) */
-    .notice { display:flex; align-items:center; gap:10px; margin-bottom:28px; padding:8px 12px; border-radius:6px;
+    /* แถบประกาศ */
+    #notices { display:grid; gap:10px; margin-bottom:28px; }
+    #notices:empty { display:none; }
+    .notice { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px;
       background:#fff; color:var(--navy); text-decoration:none; border:1px solid var(--line); border-left:4px solid var(--yellow);
       transition:border-color .15s ease, background .15s ease; }
-    .notice[hidden] { display:none; }
     .notice:hover { background:#fffaf0; border-color:var(--yellow); }
     .notice:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
     .notice .ico { flex:none; width:28px; height:28px; border-radius:4px; display:grid; place-items:center; color:var(--navy); background:var(--yellow); }
@@ -125,15 +121,13 @@
       <div class="broom">
         <span class="twinkle" style="--d:.1s">✦</span>
         <span class="twinkle" style="--d:.6s;left:10px;bottom:22px">✦</span>
-<svg viewBox="0 0 88 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 88 60" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <g class="leg b"><line x1="35" y1="38" x2="35" y2="55" stroke="#4f7fa8" stroke-width="5.5"/><rect x="33" y="55" width="9" height="4" rx="2" fill="#fff" stroke="none"/></g>
           <g class="leg"><line x1="35" y1="38" x2="35" y2="55" stroke="#6f9cc4" stroke-width="5.5"/><rect x="33" y="55" width="9" height="4" rx="2" fill="#fff" stroke="none"/></g>
           <g class="person">
-            <!-- ตัว: เสื้อสะท้อนแสงสีเหลือง -->
             <path d="M28 19h14l2 20H27z" fill="#ffc20e" stroke="none"/>
             <path d="M27.4 30h16.4" stroke="#fff" stroke-width="2.4"/>
             <path d="M31 19l4 4 4-4" fill="#e8a800" stroke="none"/>
-            <!-- ศีรษะการ์ตูน -->
             <circle cx="35" cy="10" r="8" fill="#f4d0b0" stroke="none"/>
             <circle cx="27.3" cy="11.5" r="1.9" fill="#f4d0b0" stroke="none"/>
             <circle cx="27.2" cy="13.9" r="1" fill="#f2c04a" stroke="none"/>
@@ -144,7 +138,6 @@
             <ellipse cx="41.2" cy="10.8" rx=".95" ry="1.35" fill="#17171b" stroke="none"/>
             <circle cx="35.6" cy="13.4" r="1.3" fill="#f3a8a0" opacity=".6" stroke="none"/>
             <path d="M37.6 14.6q2 1.5 4 0" stroke="#c2625a" stroke-width=".9"/>
-            <!-- แขนเสื้อสีฟ้า -->
             <line x1="35" y1="22" x2="47" y2="26.5" stroke="#8fbbe0" stroke-width="4.2"/>
             <line x1="35" y1="23" x2="54" y2="35" stroke="#8fbbe0" stroke-width="4.2"/>
             <g class="tool">
@@ -196,43 +189,49 @@
       </a>
     </nav>
 
-    <!-- แถบประกาศ: แก้ข้อความและลิงก์ได้ที่ ANNOUNCEMENT ในส่วน script ด้านล่าง -->
-    <a class="notice" id="notice" hidden>
-      <span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 4.5V4.5L7 9H4a1 1 0 0 0-1 1z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M7 15l1.2 4.2a1 1 0 0 0 1 .8h1.1a.8.8 0 0 0 .8-1L10.3 16.5"/></svg>
-      </span>
-      <span class="text"><span class="tag">ประกาศ</span><strong id="noticeTitle"></strong><small id="noticeDesc"></small></span>
-      <span class="arrow" aria-hidden="true">›</span>
-    </a>
+    <!-- แถบประกาศ: แก้ที่ ANNOUNCEMENTS ในส่วน script (เพิ่ม/ลบรายการได้) -->
+    <div id="notices"></div>
     <footer>Preventive Maintenance · Photo Record</footer>
   </main>
 
   <script>
     /* ===== แก้ไขแถบประกาศที่นี่ =====
-       title       : ชื่อประกาศ
-       description : ข้อความรองใต้ชื่อ (เว้นว่างได้)
-       url         : ลิงก์ที่จะเปิดเมื่อกด (ถ้าเว้นว่าง แถบประกาศจะถูกซ่อน)  */
-    var ANNOUNCEMENT = {
-      title: 'แผนการทำ PM',
-      description: 'กดเพื่อเปิดตารางแผนงาน',
-      url: 'https://docs.google.com/spreadsheets/d/1Xj6VQI3OQcdF0kftaMhkphwNWyjaRtWYGmuH01frkE0/edit?gid=1706727956#gid=1706727956'
-    };
+       แต่ละรายการ: title = ชื่อ, description = ข้อความรอง (เว้นว่างได้), url = ลิงก์ (เว้นว่างจะไม่แสดง) */
+    var ANNOUNCEMENTS = [
+      { title: 'แผนการทำ PM',
+        description: 'กดเพื่อเปิดตารางแผนงาน',
+        url: 'https://docs.google.com/spreadsheets/d/1Xj6VQI3OQcdF0kftaMhkphwNWyjaRtWYGmuH01frkE0/edit?gid=1706727956#gid=1706727956' },
+      { title: 'บันทึกช่วงเวลาการใช้ Gate',
+        description: 'กดเพื่อเปิดรายการบันทึก',
+        url: 'https://skykbv.github.io/Flights/' }
+    ];
 
     (function () {
-      var n = document.getElementById('notice');
-      if (!ANNOUNCEMENT.url) return;
-      n.href = ANNOUNCEMENT.url;
-      document.getElementById('noticeTitle').textContent = ANNOUNCEMENT.title;
-      document.getElementById('noticeDesc').textContent = ANNOUNCEMENT.description || '';
-      n.hidden = false;
+      var box = document.getElementById('notices');
+      var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 4.5V4.5L7 9H4a1 1 0 0 0-1 1z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M7 15l1.2 4.2a1 1 0 0 0 1 .8h1.1a.8.8 0 0 0 .8-1L10.3 16.5"/></svg>';
+      ANNOUNCEMENTS.forEach(function (a) {
+        if (!a.url) return;
+        var el = document.createElement('a');
+        el.className = 'notice';
+        el.href = a.url;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.innerHTML = '<span class="ico" aria-hidden="true">' + icon + '</span>' +
+          '<span class="text"><span class="tag">ประกาศ</span><strong></strong><small></small></span>' +
+          '<span class="arrow" aria-hidden="true">›</span>';
+        el.querySelector('strong').textContent = a.title;
+        el.querySelector('small').textContent = a.description || '';
+        box.appendChild(el);
+      });
     })();
 
     /* เรียงเมนูอัตโนมัติ: พร้อมใช้งาน -> รอลิงก์ -> เต็ม (ภายในกลุ่มเรียงตามลำดับเดิม) */
+    var FULL_RE = /\s*\(\s*เต็ม\s*\)\s*/;
     (function () {
       var nav = document.querySelector('nav');
       var items = Array.prototype.slice.call(nav.querySelectorAll('.menu'));
       function rank(m) {
-        if (m.querySelector('strong').textContent.includes('เต็ม')) return 2;
+        if (FULL_RE.test(m.querySelector('strong').textContent)) return 2;
         return m.hasAttribute('href') ? 0 : 1;
       }
       items.map(function (m, i) { return { m: m, r: rank(m), i: i }; })
@@ -240,15 +239,21 @@
         .forEach(function (o) { nav.appendChild(o.m); });
     })();
 
+    var camera = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><g class="lens"><circle cx="12" cy="13.5" r="3.6"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></g><circle class="flash" cx="18" cy="10.6" r="1.1" fill="#fff" stroke="none"/></svg>';
+
     document.querySelectorAll('.menu').forEach(function (m, i) {
-      var full = m.querySelector('strong').textContent.includes('เต็ม');
+      var strong = m.querySelector('strong');
+      var full = FULL_RE.test(strong.textContent);
       var linked = m.hasAttribute('href');
+      if (full) strong.textContent = strong.textContent.replace(FULL_RE, '').trim();
       if (full) m.classList.add('full');
       if (linked && !full) m.classList.add('ready');
+      if (linked) { m.target = '_blank'; m.rel = 'noopener noreferrer'; }
       var n = m.querySelector('.num');
-      n.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><g class="lens"><circle cx="12" cy="13.5" r="3.6"/><circle cx="12" cy="13.5" r="1.4" fill="currentColor" stroke="none"/></g><circle class="flash" cx="18" cy="10.6" r="1.1" fill="#fff" stroke="none"/></svg>';
+      n.innerHTML = camera;
       n.style.setProperty('--d', (i * 0.5) + 's');
-      n.setAttribute('title', 'ไดรฟ์ที่ ' + (i + 1));
+      var no = strong.textContent.match(/\d+\s*$/);
+      n.setAttribute('title', 'ไดรฟ์ที่ ' + (no ? no[0].trim() : i + 1));
       m.querySelector('.pill').textContent = !linked ? 'รอลิงก์' : full ? 'เต็ม' : 'พร้อมใช้งาน';
     });
   </script>
